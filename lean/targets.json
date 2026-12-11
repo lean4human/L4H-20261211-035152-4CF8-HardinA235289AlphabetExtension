@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035152-4CF8-HardinA235289AlphabetExtension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k,i$, let $C_i(n,k)$ be the number of indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,\\ldots,i+2\\}$ such that the absolute difference of the two diagonal sums in every contiguous $2\\times2$ subarray is $2+2i$. More explicitly, writing the entries as $a_{r,c}$ with indices starting at zero, impose\n\n$$\n\\left|a_{r,c}+a_{r+1,c+1}-a_{r,c+1}-a_{r+1,c}\\right|=2+2i\n$$\n\nfor every $0\\le r<n$ and $0\\le c<k$. The table in OEIS A235289 is $T(n,k)=C_1(n,k)$.\n\nHardin reported the equality with $T(n,k)$ empirically for $i=1,2,3,4$ and asked implicitly whether it continues. Does\n\n$$\nC_i(n,k)=T(n,k)\n$$\n\nhold for every $n,k\\ge1$ and every integer $i\\ge5$?",
+          "title": "Hardin’s alphabet-extension question for constant-stress arrays (OEIS A235289)",
+          "value": "The equality would extend the alphabet independence from the four reported parameters to all larger parameters for every positive rectangle size."
+        },
+        "zh": {
+          "statement": "对正整数 $n,k,i$，令 $C_i(n,k)$ 为元素取自 $\\{0,1,\\ldots,i+2\\}$ 的 $(n+1)\\times(k+1)$ 阵列的个数，要求每个连续的 $2\\times2$ 子阵列的两条对角线的元素之和相差的绝对值为 $2+2i$。具体地，以从零开始的下标记各元素为 $a_{r,c}$，对每个 $0\\le r<n$ 及 $0\\le c<k$，要求\n\n$$\n\\left|a_{r,c}+a_{r+1,c+1}-a_{r,c+1}-a_{r+1,c}\\right|=2+2i.\n$$\n\nOEIS A235289 的表为 $T(n,k)=C_1(n,k)$。\n\nHardin 给出了 $i=1,2,3,4$ 时与 $T(n,k)$ 相等的经验观察，并隐含地询问这个规律能否继续。是否对所有 $n,k\\ge1$ 和所有整数 $i\\ge5$ 都有\n\n$$\nC_i(n,k)=T(n,k)?\n$$",
+          "title": "Hardin 的恒应力阵列字母表扩展问题（OEIS A235289）",
+          "value": "该等式把字母表大小无关的计数规律从原注给出的四个参数延伸到所有更大的参数，涵盖每一种正整数指标的矩形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235289, final line of COMMENTS, beginning “Empirical” and ending with the parenthetical continuation question. The entry heading defines the four-symbol count and OFFSET gives the starting indices. The author is credited in AUTHOR.",
+        "path": "README.md",
+        "prior_credit": "The continuation is the universal reading of the question mark after the four reported values. The TrureTuring fixed alphabet proof establishes through a private cardinality lemma that the count is independent of the alphabet parameter for every positive parameter. Its exported comparison theorem states the first four values. The same general cardinality calculation settles the continuation.",
+        "revision": "43d60631ebb08d565f461ebb27ef019baa0aa34c",
+        "sha256": "5d3cebd9ac878b88941e1ad4d61194bbc5548787ee8ce0e137595e051c2f0940"
+      },
+      "state": "preparing",
+      "target_digest": "6c7a1964c8d2ff93197aa9aabb7a0cf0b6951ffe5505d19ac004909a04a9ecde"
+    }
+  }
 }
