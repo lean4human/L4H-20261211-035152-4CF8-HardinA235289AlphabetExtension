@@ -24,6 +24,30 @@
           "value": "该等式把字母表大小无关的计数规律从原注给出的四个参数延伸到所有更大的参数，涵盖每一种正整数指标的矩形。"
         }
       },
+      "review": {
+        "boundary_cases": "The grid has two or more cells along each axis. The smallest size has one block, the largest corner indices have valid successors, and the extension starts at five.",
+        "correspondence": {
+          "conclusion": "For each permitted triple, the cardinality of the extended alphabet arrays equals the four symbol cardinality at the same rectangle size.",
+          "correspondence": "The finite index types encode the dimensions and the alphabet. The subtype predicate encodes the contiguous block equation and the right hand side specializes the same definition to one.",
+          "definitions": "Count all indexed rectangles with one more row and column than the table indices. Use values from zero through two plus the alphabet parameter and test the absolute difference of diagonal sums in every contiguous block.",
+          "hypotheses": "The two table indices are positive integers. The extension quantifies over each integer from five upward, following the last value stated in Hardin’s comment.",
+          "reviewer": "site-review-AhKxXRZuOUrYT7DPcleSQ30txRoIY6Tzw8oIRY17SKM",
+          "scope": "The target isolates the universal continuation beyond the four reported parameters in the final comment. The rectangle indices vary independently, with square arrays included.",
+          "source_statement": "OEIS A235289 defines a four symbol table and closes its final comment with a question mark after reporting the extended count for parameters one through four. The frozen question gives that continuation a universal reading."
+        },
+        "dependencies": "The target imports Mathlib and defines the count directly. The separate proof references the pinned Trureturing cardinality argument and uses its adjacent index lemmas.",
+        "domains": "Natural parameters with the displayed lower bounds represent the relevant positive integers. Cell values are nonnegative integers bounded above by two plus the alphabet parameter, and their signed diagonal difference is computed in the integers.",
+        "evidence": {
+          "audit_sha256": "cc064ec21312173ce43e01c2c60e10240961f39dd63a9691478e5025efd51bdb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93f4045c9c8dab91332086ce4c93e82551435e9c796166a2060f392e43f95577"
+        },
+        "nonvacuity": "At the first rectangle size and parameter five, the entries six and zero on alternate corners give the required difference. The corresponding four symbol grid has a legal assignment with two and zero.",
+        "preparer": "site-publication-43d60631ebb08d565f461ebb27ef019baa0aa34c",
+        "reviewer": "site-review-AhKxXRZuOUrYT7DPcleSQ30txRoIY6Tzw8oIRY17SKM",
+        "source_sha256": "5d3cebd9ac878b88941e1ad4d61194bbc5548787ee8ce0e137595e051c2f0940",
+        "target_digest": "6c7a1964c8d2ff93197aa9aabb7a0cf0b6951ffe5505d19ac004909a04a9ecde"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "43d60631ebb08d565f461ebb27ef019baa0aa34c",
         "sha256": "5d3cebd9ac878b88941e1ad4d61194bbc5548787ee8ce0e137595e051c2f0940"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6c7a1964c8d2ff93197aa9aabb7a0cf0b6951ffe5505d19ac004909a04a9ecde"
     }
   }
