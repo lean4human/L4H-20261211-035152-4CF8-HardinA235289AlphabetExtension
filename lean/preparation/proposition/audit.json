@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least admissible table indices give an array with two rows and two columns. Unequal indices give rectangles of the two indicated dimensions.",
+      "clause": "indexed-array-domain",
+      "conclusion": "The cardinality counts assignments to labeled cells. It records each legal assignment once, with rows and columns in their specified order.",
+      "definitions": "The two function domains have n plus one and k plus one indices. The codomain has i plus three values, ending at i plus two.",
+      "dependencies": "Finite index types and the natural cardinality of a subtype come from Mathlib, which is the target’s only import.",
+      "hypotheses": "The domain is defined for natural indices and parameters. The enclosing proposition separately requires the two table indices to be positive and the extension parameter to start at five.",
+      "nonvacuity": "The smallest admissible input has four indexed cells and eight available values, including both zero and six.",
+      "quantifiers": "For each of the three fixed parameters, the count ranges over every function from the two independent cell indices into the alphabet.",
+      "scope_and_credit": "The OEIS heading gives the four symbol rectangle, and Hardin’s final comment extends the same rectangle definition to the larger alphabet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final allowed corner the successor row and column are still cells of the rectangle. At the smallest dimensions the unique block is tested.",
+      "clause": "contiguous-block-condition",
+      "conclusion": "The test adds the northwest and southeast entries, subtracts the sum at the other two corners, and sets the absolute difference to two plus twice the alphabet parameter.",
+      "definitions": "The cast of each corner into the larger index type preserves its value. The successor index selects the next row or column.",
+      "dependencies": "The finite index casts and the natural magnitude of an integer implement all of the block condition directly in the target.",
+      "hypotheses": "The four entries come from the prescribed bounded alphabet and their values are cast to integers before adding and subtracting.",
+      "nonvacuity": "At parameter five, an allowed two by two array has six on the main diagonal and zero elsewhere, so its absolute diagonal difference is twelve.",
+      "quantifiers": "Every possible upper left corner is tested. Its row runs from zero through n minus one and its column runs from zero through k minus one.",
+      "scope_and_credit": "Hardin’s final comment gives the required difference for the extended alphabet. The frozen manuscript makes the contiguous corners and absolute sign explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first table entry has both indices equal to one, hence the baseline there counts legal arrays of size two by two.",
+      "clause": "four-symbol-baseline",
+      "conclusion": "The right hand count denotes the OEIS table entry. Counting by natural cardinality expresses equality of the corresponding nonnegative counts.",
+      "definitions": "Substituting one into the count definition gives values zero through three and an absolute diagonal difference of four, exactly the OEIS heading.",
+      "dependencies": "The right hand count is the same target definition specialized at one, so its meaning is fixed within the frozen file.",
+      "hypotheses": "The comparison is between rectangles of identical dimensions. The baseline parameter is fixed at one while the left parameter varies from five onward.",
+      "nonvacuity": "At the first table entry a baseline array with two on the main diagonal and zero elsewhere is legal and witnesses a nonempty counted set.",
+      "quantifiers": "The comparison uses the same two positive table indices on both sides for every admissible choice of those indices.",
+      "scope_and_credit": "R. H. Hardin’s OEIS A235289 heading and offset identify the baseline for this equality on indexed rectangles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values one for the two table indices and five for the extension parameter are included. Index zero and parameters below five lie outside the quantified obligations.",
+      "clause": "positive-indices-and-extension-range",
+      "conclusion": "The inequalities restrict an equality of counts evaluated at the same rectangle size for each admissible alphabet parameter.",
+      "definitions": "The table indices measure the number of possible block positions along their respective axes. The array dimensions are one larger.",
+      "dependencies": "Natural quantification and the three inequalities already encode every domain bound needed to state the question.",
+      "hypotheses": "The Lean inequalities require each table index to be at least one and the extension parameter to be at least five.",
+      "nonvacuity": "Both table indices can equal one while the alphabet parameter equals five, so the implication has simultaneously satisfiable antecedents.",
+      "quantifiers": "All three natural parameters are universally quantified. Each ordered pair of positive table indices is considered for every integer parameter from five onward.",
+      "scope_and_credit": "The positive index bounds come from the offset of Hardin’s table. Starting at five expresses the universal continuation suggested by his question mark after one through four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes the first new parameter, five, and includes independently chosen rectangle indices as well as the square cases.",
+      "clause": "universal-count-equality",
+      "conclusion": "The proposition is the affirmative equality between the extended count and Hardin’s original count. The source asks whether this equality continues.",
+      "definitions": "The two sides use the same block count function. Their alphabet parameters are the extension parameter and one, respectively.",
+      "dependencies": "The proposition refers only to the count defined in Target.lean. The later fixed Lean proof is evidence for the equality.",
+      "hypotheses": "The prefix gives each rectangle dimension at least two cells and starts the extension range immediately after the four values in the source comment.",
+      "nonvacuity": "The smallest indices and first new parameter admit legal arrays on both sides. The equality of the two whole cardinalities remains the obligation.",
+      "quantifiers": "The proposition asks whether the displayed equality holds for every admissible triple of indices and alphabet parameter.",
+      "scope_and_credit": "Hardin wrote the implicit continuation question in OEIS A235289. The later Trureturing cardinality argument covers its full parameter range and is credited separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93f4045c9c8dab91332086ce4c93e82551435e9c796166a2060f392e43f95577",
+  "repository": "lean4human/L4H-20261211-035152-4CF8-HardinA235289AlphabetExtension",
+  "reviewer_operation": "site-review-AhKxXRZuOUrYT7DPcleSQ30txRoIY6Tzw8oIRY17SKM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS heading, offset, final comment and author credit identify the baseline count, its domain and Hardin’s implicit extension question. The frozen manuscript spells out the rectangle size, finite alphabet, indexed counting, signed diagonal sums under absolute value, the corner ranges, the baseline specialization, and the extension threshold. Each condition appears in the frozen Lean count or in the quantified target equality. The universal continuation is identified as a reading of the question mark in the original comment.",
+  "source_digest": "5d3cebd9ac878b88941e1ad4d61194bbc5548787ee8ce0e137595e051c2f0940",
+  "target_id": "proposition"
+}
